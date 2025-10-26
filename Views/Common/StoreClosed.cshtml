@@ -1,0 +1,18 @@
+@{
+    Layout = "_RootUC";
+    ViewBag.Title = "Coming Soon - Ambient Aquatics";
+}
+
+<main class="uc" role="main" aria-labelledby="uc-title">
+    <div class="uc-content">
+        @await Component.InvokeAsync(typeof(LogoViewComponent))
+        <h1 id="uc-title" class="uc-title">
+            Coming Soon!
+        </h1>
+        <p class="uc-description">
+            <span>Contact us at</span>
+            <a class="uc-email" href="mailto:sales@ambientaquatics.com" aria-label="Email address">sales@ambientaquatics.com</a>
+            <span>for any inquiries.</span>
+        </p>
+    </div>
+</main>

@@ -1,0 +1,11 @@
+@* 
+    Featured Products Homepage Item View for BlankCustom Theme with Tailwind CSS styling. Limited to 8 products.
+*@
+@model IList<Nop.Web.Models.Catalog.ProductOverviewModel>
+
+<div class="product-box-wrapper flex flex-wrap justify-center h-full">
+    @foreach (var product in Model.Take(8))
+    {
+        @await Html.PartialAsync("_ProductBox", product)
+    }
+</div>

@@ -1,0 +1,252 @@
+@use '../abstracts/index' as *;
+
+// Simple UC page - WordPress style
+.page-template-template-uc,
+.uc-page {
+    margin: 0;
+    padding: 0;
+    background: $black;
+}
+
+.uc {
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: $black;
+    background-image: url('../images/nem-on-the-wall.jpg');
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+
+    .uc-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        padding: 2.5rem 4rem;
+        max-width: 700px;
+        min-width: 600px;
+        width: 100%;
+        aspect-ratio: 16/9; // Business card proportions
+        
+    // Business card styling - Dark theme
+    position: relative; // create stacking context so overlay/backdrop doesn't cover inner glows
+    z-index: 2;
+        background: rgba(20, 20, 25, 0.9);
+        backdrop-filter: blur(15px);
+        border-radius: 15px;
+        /* keep the card depth but prevent any animated/colored glow from appearing
+              (this overrides inline styles or JS-applied glow with a stable value) */
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 
+                            0 5px 15px rgba(0, 0, 0, 0.3),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+        filter: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        
+        // Subtle animation
+        transform: translateY(0);
+        transition: all 0.3s ease;
+
+        & > a {
+            pointer-events: none;
+        }
+        
+        .uc-logo,
+        /* also target an image inside the uc-content so we don't need to change shared markup */
+        & img {
+                max-width: 300px;
+                width: 100%;
+                height: auto;
+                display: block;
+                /* revert to the original filter/drop-shadow-based glow so the image
+                    itself emits the neon rim (works well with the title fixes) */
+                will-change: filter, transform;
+                animation: uc-logo-glow 3.6s ease-in-out infinite;
+                position: relative; /* ensure we can layer the glow above parent visuals */
+                z-index: 5;
+                /* small radius so the shadow follows the image shape nicely */
+                border-radius: 8px;
+            /* ensure the image stays crisp when browsers apply drop-shadow */
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .uc-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: $white;
+            margin: 0;
+            font-family: get-font($font-brandon-regular, family);
+            /* base shadow layers to anchor the stronger animated glow */
+            text-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 0 28px rgba(64,156,255,0.28), 0 0 14px var(--brand-500, #409cff);
+            /* more pronounced glowing pulse for the Coming Soon title */
+            animation: uc-title-glow 4s ease-in-out infinite;
+            will-change: text-shadow, transform;
+            /* ensure the title renders above overlays/backdrops */
+            position: relative;
+            z-index: 4;
+        }
+
+        .uc-description {
+            font-size: 1.2rem;
+            color: rgba(253, 255, 252, 0.85);
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+
+            span {
+                font-size: 1.2rem;
+                white-space: nowrap;
+            }
+
+            .uc-email {
+                color: $brand;
+                text-decoration: none;
+                font-size: 1.2rem;
+                font-weight: bold;
+                white-space: nowrap;
+                /* subtle persistent glow to keep the email visually alive
+                   while still allowing hover to change the color/underline */
+                will-change: text-shadow, transform;
+                animation: uc-email-glow 3.6s ease-in-out infinite;
+                transition: color 0.18s ease, transform 0.18s ease;
+
+                &:hover {
+                    color: $accent;
+                    text-decoration: underline;
+                    /* keep the glow while hovered, but allow color change */
+                }
+            }
+        }
+
+// Email glow keyframes (uses CSS var fallback to theme brand color)
+@keyframes uc-email-glow {
+    0% {
+        text-shadow: none;
+        transform: scale(1);
+    }
+            45% {
+                /* primary glow uses CSS var if available, fallback to the theme $brand color */
+                text-shadow: 0 0 14px var(--brand-500, #409cff), 0 0 36px rgba(64,156,255,0.46), 0 6px 22px rgba(0,0,0,0.5);
+                transform: scale(1.045);
+            }
+    100% {
+        text-shadow: none;
+        transform: scale(1);
+    }
+}
+
+// Title glow keyframes - stronger, multi-layer glow (brand-aware)
+@keyframes uc-title-glow {
+    0% {
+        text-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 0 28px rgba(64,156,255,0.28), 0 0 14px var(--brand-500, #409cff);
+        transform: translateZ(0) scale(1);
+    }
+    50% {
+        text-shadow: 0 10px 30px rgba(0,0,0,0.65), 0 0 48px rgba(64,156,255,0.55), 0 0 30px var(--brand-500, #409cff);
+        transform: translateZ(0) scale(1.02);
+    }
+    100% {
+        text-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 0 28px rgba(64,156,255,0.28), 0 0 14px var(--brand-500, #409cff);
+        transform: translateZ(0) scale(1);
+    }
+}
+
+// Respect reduced motion
+@media (prefers-reduced-motion: reduce) {
+    .uc-description .uc-email,
+    .uc-logo,
+    & img {
+        animation: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+        .uc-title {
+            animation: none !important;
+        }
+}
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4); // Dark overlay for better contrast
+        pointer-events: none; // Allow clicks to pass through
+        z-index: 0;
+    }
+
+
+    // Responsive adjustments
+    @media screen and (max-width: 768px) {
+        .uc-content {
+            padding: 2.5rem 3rem;
+            gap: 1.5rem;
+            margin: 1rem;
+            min-width: auto;
+            max-width: 90vw;
+            aspect-ratio: 4/3; // More square on tablets
+            
+            .uc-logo {
+                max-width: 250px;
+            }
+            
+            .uc-title {
+                font-size: 2rem;
+            }
+            
+            .uc-description {
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .uc-content {
+            padding: 2rem;
+            gap: 1rem;
+            margin: 0.5rem;
+            min-width: auto;
+            max-width: 95vw;
+            aspect-ratio: auto; // Let content determine height on mobile
+            
+            .uc-logo {
+                max-width: 200px;
+            }
+            
+            .uc-title {
+                font-size: 1.8rem;
+            }
+            
+            .uc-description {
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+// Logo glow keyframes - revert to filter/drop-shadow breathing glow (brand-aware)
+@keyframes uc-logo-glow {
+    0% {
+        filter: none;
+        transform: scale(1);
+    }
+    45% {
+        /* stack multiple drop-shadows: dark anchor + colored rim + soft outer glow */
+        filter: drop-shadow(0 12px 24px rgba(0,0,0,0.55))
+                drop-shadow(0 0 18px rgba(64,156,255,0.6))
+                drop-shadow(0 0 36px var(--brand-500, #409cff));
+        transform: scale(1.03);
+    }
+    100% {
+        filter: none;
+        transform: scale(1);
+    }
+}

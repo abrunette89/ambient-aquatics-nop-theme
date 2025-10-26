@@ -1,0 +1,7 @@
+﻿{
+  "SystemName": "BlankCustom",
+  "FriendlyName": "Blank Custom Theme",
+  "SupportRTL": true,
+  "PreviewImageUrl": "~/Themes/BlankCustom/preview.jpg",
+  "PreviewText": "A blank custom theme with modern build pipeline for development"
+}

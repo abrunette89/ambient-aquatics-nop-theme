@@ -1,0 +1,11 @@
+@* 
+    Featured Blog Posts Homepage Item View for BlankCustom Theme with Tailwind CSS styling. Limited to 8 posts.
+*@
+@model Nop.Web.Models.News.HomepageNewsItemsModel
+
+<div class="blog-box-wrapper flex flex-wrap justify-center h-full">
+    @foreach (var news in Model.NewsItems.Take(8))
+    {
+        @await Html.PartialAsync("_BlogBox", news)
+    }
+</div>

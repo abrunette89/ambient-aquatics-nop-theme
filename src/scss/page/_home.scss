@@ -1,0 +1,379 @@
+@use 'sass:map';
+@use 'sass:color';
+@use '../abstracts/index' as *; // access design tokens locally (colors, fonts)
+
+// Full-viewport scroll snap container
+.scroll-snap-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    
+    // Hide scrollbar but keep functionality (optional)
+    scrollbar-width: thin;
+    scrollbar-color: rgba($accent, 0.5) transparent;
+    
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+        background-color: rgba($accent, 0.5);
+        border-radius: 4px;
+        
+        &:hover {
+            background-color: rgba($accent, 0.8);
+        }
+    }
+}
+
+// Full-viewport sections with snap points
+.snap-section {
+    /* Always take the full viewport height for sliding sections */
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    
+    // Prevent content overflow
+    overflow: hidden;
+    
+    // Add smooth transitions for content
+    &.active {
+        animation: fadeIn 0.6s ease-in-out;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Individual section styles
+.hero-section {
+    position: relative;
+    
+    .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        // Optional: Add overlay for better text readability
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba($primary, 0.4),
+                rgba($primary, 0.7)
+            );
+        }
+    }
+    
+    .hero-content {
+        position: relative;
+        line-height: 1;
+        z-index: 1;
+        text-align: center;
+        /* subtle glow rim using a pseudo-element; only the glow (blur/opacity)
+           animates so layout and scale remain stable */
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -18px; /* extend beyond the content box to form a soft halo */
+            z-index: 0;
+            border-radius: 14px;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(var(--brand-rgb, 64,156,255), 0.18), rgba(var(--brand-rgb, 64,156,255), 0.06) 40%, transparent 60%);
+            filter: blur(18px);
+            opacity: 0.9;
+            will-change: filter, opacity;
+            animation: hero-glow 5s ease-in-out infinite;
+        }
+        
+        h1 {
+            font-family: get-font($font-brandon-black, family);
+            font-weight: get-font($font-brandon-black, weight);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tagline {
+            font-family: get-font($font-brandon-bold, family);
+            font-weight: get-font($font-brandon-bold, weight);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+    }
+}
+
+.featured-products-section {
+    .featured-products-banner {
+        text-align: center;
+        background-image: url(../images/wysiwyg-coral-banner.jpg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        
+        h2 {
+            font-family: map.get($font-brandon-bold, family);
+            font-weight: map.get($font-brandon-bold, weight);
+            font-size: 5rem;
+            color: $brand;
+            margin-bottom: 1rem;
+        }
+    }
+
+    .featured-products-grid {
+        .product-box-wrapper {
+            .product-box {
+                position: relative;
+                overflow: hidden;
+
+                a {
+                    transition: all 0.3s ease;
+                    width: 100%;
+
+                
+                    .bg-image {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        min-width: 100%;
+                        min-height: 100%;
+                        overflow: hidden;
+                        transition: all 0.3s ease;
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transition: all 0.3s ease;
+                        }
+                    }
+
+                    .placeholder-details {
+                        position: relative;
+                        z-index: 1;
+                        padding: 1rem;
+                        background: rgba(0, 0, 0, 0.4);
+                        color: $white;
+                        text-align: center;
+                        transition: all 0.3s ease;
+
+                        h3 {
+                            padding: 10px;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-end;
+                            padding: 0;
+                            margin: 0;
+                            transition: all 0.3s ease;
+
+                            span {
+                                font-family: map.get($font-brandon-bold, family);
+                                font-weight: map.get($font-brandon-bold, weight);
+                                font-size: 1.5rem;
+                                padding: 0;
+                                margin: 0;
+                                transition: all 0.3s ease;
+                            }
+                        }
+                    }
+                }
+
+                &:hover {
+                    .bg-image img {
+                        opacity: 0.6;
+                        transform: scale(1.1);
+                    }
+
+                    .placeholder-details {
+                        background: rgba(0, 0, 0, 0.6);
+
+                        h3 {
+                            span {
+                                color: $brand;
+                            }
+                        }
+                    }
+                } 
+            }
+        }
+    }
+}
+
+.category-grid-section {
+    .category-item{
+        overflow: hidden;
+        
+        a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: $white;
+            font-family: map.get($font-brandon-bold, family);
+            font-weight: map.get($font-brandon-bold, weight);
+            font-size: 2rem;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            
+            &:hover {
+                transform: scale(1.05);
+                background-color: color.scale($accent, $lightness: -10%);
+            }
+
+            h3 {
+                margin: 0;
+            }
+        }
+
+        &.c1 {
+            background-color: red;
+        }
+
+        &.c2 {
+            background-color: blue;
+        }
+
+        &.c3 {
+            background-color: green;
+        }
+
+        &.c4 {
+            background-color: orange;
+        }
+    }
+}
+
+.blog-section {
+    .blog-banner {
+        text-align: center;
+        margin-bottom: 2rem;
+
+        h2 {
+            font-family: map.get($font-brandon-bold, family);
+            font-weight: map.get($font-brandon-bold, weight);
+            font-size: 3.5rem;
+            color: $brand;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-family: map.get($font-brandon-regular, family);
+            font-weight: map.get($font-brandon-regular, weight);
+            font-size: 1.5rem;
+            color: $white;
+            margin: 0;
+        }
+    }
+
+    .blog-posts-grid {
+        .blog-box-wrapper {
+            .blog-box {
+                background-color: rgba(0, 0, 0, 0.4);
+                overflow: hidden;
+                transition: background-color 0.3s ease;
+
+                &:hover {
+                    background-color: rgba(0, 0, 0, 0.6);
+                }
+            }
+        }
+    }
+}
+
+.contact-section {
+    padding: 4rem 2rem;
+    
+    // Ensure content doesn't exceed viewport
+    .container {
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+}
+
+// hero glow keyframes: animate only blur/opacity for a breathing rim effect
+@keyframes hero-glow {
+    0% {
+        filter: blur(12px);
+        opacity: 0.7;
+    }
+    50% {
+        filter: blur(22px);
+        opacity: 0.95;
+    }
+    100% {
+        filter: blur(12px);
+        opacity: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-section .hero-content::before {
+        animation: none !important;
+        transition: none !important;
+        opacity: 0.85;
+        filter: blur(14px);
+    }
+}
+
+// Note: homepage sliding sections intentionally remain full-viewport across
+// breakpoints so the hero and each slide occupy the full screen. If you need
+// to disable this behavior on very small devices later, add a targeted media
+// query here.
+
+// Coming soon page styles
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.glass-effect {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+

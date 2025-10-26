@@ -1,0 +1,587 @@
+@use '../abstracts/index' as *;
+
+// Mobile-first header with auto-hide on scroll & off-canvas menu
+
+// Header auto-hide animation
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: $primary;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    
+    &.header-hidden {
+        transform: translateY(-100%);
+    }
+}
+
+/* Stronger selector to ensure header hide works when theme/custom CSS increases specificity */
+#mainHeader.header-hidden {
+    transform: translateY(-100%);
+}
+
+// Homepage-specific transparency helper (kept in global header stylesheet so it's included in main CSS)
+// If the page contains `.homepage-content` make the header transparent so the
+// hero/video can show through. This uses the CSS :has() selector and keeps the
+// logic purely in stylesheet land (no inline JS/server flags required).
+body:has(.homepage-content) .site-header {
+    background: transparent !important;
+    box-shadow: none !important;
+
+    .header-main {
+        border-bottom: none !important;
+    }
+}
+
+// Desktop: Top utility bar (hidden on mobile)
+.header-utility-bar {
+    background: darken($primary, 3%);
+    border-bottom: 1px solid rgba($accent, 0.2);
+    padding: 0.5rem 0;
+    
+    .header-utility-content {
+        max-width: 100%;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+        gap: 1.5rem;
+        
+        // Force header links to be horizontal
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            
+            li {
+                display: inline-block;
+                padding: 0 10px;
+                font-family: get-font($font-brandon-regular, family);
+            }
+        }
+        
+        a {
+            color: $white;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+            white-space: nowrap;
+            
+            &:hover {
+                color: $accent;
+            }
+        }
+    }
+}
+
+// Main header bar
+.header-main {
+    border-bottom: 2px solid $accent;
+}
+
+.header-wrapper {
+    max-width: 100%;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    
+    .logo {
+        flex-shrink: 0;
+        height: 50px;
+        z-index: 10;
+        
+        a {
+            display: block;
+            height: 100%;
+        }
+        
+        img {
+            max-height: 100%;
+            width: auto;
+        }
+    }
+}
+
+// Desktop: Horizontal navigation (hidden on mobile)
+.header-nav {
+    align-items: flex-end;
+    flex-grow: 1;
+    justify-content: flex-end;
+    
+    .top-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: flex-end;
+        gap: 0;
+        
+        > li {
+            position: relative;
+            padding: 1rem .5rem;
+
+            &:first-of-type {
+                padding-left: 0;
+            }
+
+            &:last-of-type {
+                padding-right: 0;
+            }
+            
+            > a {
+                display: block;
+                color: $white;
+                text-decoration: none;
+                text-transform: uppercase;
+                font-weight: 500;
+                font-size: 0.875rem;
+                letter-spacing: 0.5px;
+                transition: color 0.25s ease, text-shadow 0.25s ease, box-shadow 0.25s ease;
+                border-bottom: 3px solid transparent;
+                white-space: nowrap;
+                
+                &:hover,
+                &:focus-visible {
+                    color: $brand-primary;
+                    border-bottom-color: $brand-primary;
+                    /* neon text glow only - removed rectangular/inset box glow */
+                    text-shadow: 0 0 8px rgba($brand-primary, 0.9), 0 0 18px rgba($brand-primary, 0.45);
+                }
+            }
+            
+            // Dropdown support
+            &.has-sublist {
+                > a::after {
+                    content: '▼';
+                    font-size: 0.6rem;
+                    margin-left: 0.5rem;
+                    transition: transform 0.3s;
+                }
+                
+                &:hover > a::after {
+                    transform: rotate(180deg);
+                }
+                
+                .sublist {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    background: $primary;
+                    border: 1px solid rgba($accent, 0.3);
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+                    min-width: 250px;
+                    z-index: 1000;
+                    
+                    li a {
+                        display: block;
+                        padding: 0.75rem 1.25rem;
+                        color: $white;
+                        text-decoration: none;
+                        transition: all 0.3s;
+                        border-left: 3px solid transparent;
+                        text-transform: none;
+                        font-size: 0.875rem;
+                        
+                        &:hover {
+                            background: rgba($accent, 0.1);
+                            border-left-color: $accent;
+                            color: $accent;
+                            padding-left: 1.5rem;
+                        }
+                    }
+                }
+                
+                &:hover .sublist {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .top-menu.mobile {
+        display: none;
+    }
+}
+
+// Hamburger menu button (mobile only)
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1002;
+    position: relative;
+    
+    &:focus {
+        outline: 2px solid $accent;
+        outline-offset: 4px;
+    }
+    
+    .hamburger-line {
+        width: 100%;
+        height: 3px;
+        background: $white;
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out;
+        transform-origin: center;
+        
+        &:nth-child(1) {
+            transform: translateY(0) rotate(0);
+        }
+        
+        &:nth-child(2) {
+            opacity: 1;
+        }
+        
+        &:nth-child(3) {
+            transform: translateY(0) rotate(0);
+        }
+    }
+    
+    // always-on subtle pulsing glow around the button
+    @keyframes hamburger-pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba($brand-primary, 0.0);
+        }
+        45% {
+            box-shadow: 0 12px 42px 10px rgba($brand-primary, 0.18);
+        }
+        55% {
+            box-shadow: 0 16px 56px 14px rgba($brand-primary, 0.24);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba($brand-primary, 0.0);
+        }
+    }
+
+    // lines glow animation (pulsing box-shadow, keep base color white for contrast)
+    @keyframes hamburger-line-glow {
+        0% {
+            box-shadow: 0 0 0 0 rgba($brand-primary, 0.0);
+        }
+        45% {
+            box-shadow: 0 0 14px rgba($brand-primary, 0.95), 0 0 36px rgba($brand-primary, 0.45);
+        }
+        55% {
+            box-shadow: 0 0 20px rgba($brand-primary, 1), 0 0 48px rgba($brand-primary, 0.55);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba($brand-primary, 0.0);
+        }
+    }
+
+    // always run the pulse (breathing) - slower and brighter
+    animation: hamburger-pulse 3.6s ease-in-out infinite;
+
+    // make the lines emit a stronger pulsing glow continuously
+    .hamburger-line {
+        animation: hamburger-line-glow 3.6s ease-in-out infinite;
+    }
+
+    // if the menu is active (X state), pause the pulsing to avoid visual noise
+    &.active {
+        animation: none;
+        .hamburger-line {
+            animation: none;
+            box-shadow: none;
+        }
+    }
+
+    // respect user's reduced-motion setting
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        .hamburger-line {
+            animation: none;
+            box-shadow: none;
+        }
+    }
+    
+    // Active state: transform to X
+    &.active {
+        .hamburger-line {
+            &:nth-child(1) {
+                transform: translateY(10px) rotate(45deg);
+            }
+            
+            &:nth-child(2) {
+                opacity: 0;
+            }
+            
+            &:nth-child(3) {
+                transform: translateY(-10px) rotate(-45deg);
+            }
+        }
+    }
+}
+
+// Mobile menu overlay
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999; // Just below the menu
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    backdrop-filter: blur(4px);
+    
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// Mobile off-canvas menu
+// Mobile off-canvas menu
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 85%;
+    max-width: 400px;
+    background: $primary;
+    z-index: 10000; // Very high z-index to sit above everything
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    overflow-y: auto;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+    
+    &.active {
+        transform: translateX(0);
+    }
+    
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 2px solid $accent;
+        background: darken($primary, 3%);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        
+        .mobile-menu-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: $white;
+            margin: 0;
+        }
+        
+        .mobile-menu-close {
+            background: transparent;
+            border: none;
+            color: $white;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.3s;
+            width: 44px;  // Larger tap target
+            height: 44px;
+            flex-shrink: 0;
+            
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+            
+            &:hover {
+                background: rgba($accent, 0.2);
+                color: $accent;
+            }
+            
+            &:active {
+                background: rgba($accent, 0.3);
+                transform: scale(0.95);
+            }
+            
+            &:focus {
+                outline: 2px solid $accent;
+                outline-offset: 2px;
+            }
+        }
+    }
+    
+    .mobile-menu-content {
+        padding: 1rem 0;
+        
+        // Mobile menu styles
+        .top-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            
+            > li {
+                border-bottom: 1px solid rgba($accent, 0.1);
+                
+                > a {
+                    display: block;
+                    padding: 1rem 1.5rem;
+                    color: $white;
+                    text-decoration: none;
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 0.95rem;
+                    letter-spacing: 0.5px;
+                    transition: color 0.25s ease, text-shadow 0.25s ease, box-shadow 0.25s ease;
+                    border-left: 3px solid transparent;
+                    
+                    &:active,
+                    &:hover,
+                    &:focus-visible {
+                        /* keep text glow and color change for mobile, remove background rectangle */
+                        border-left-color: $brand-primary;
+                        color: $brand-primary;
+                        text-shadow: 0 0 8px rgba($brand-primary, 0.85), 0 0 14px rgba($brand-primary, 0.35);
+                    }
+                }
+                
+                // Mobile submenus
+                &.has-sublist {
+                    .sublist {
+                        background: darken($primary, 3%);
+                        padding-left: 1rem;
+                        
+                        li a {
+                            display: block;
+                            padding: 0.75rem 1.5rem;
+                            color: rgba($white, 0.9);
+                            text-decoration: none;
+                            font-size: 0.875rem;
+                            transition: all 0.3s;
+                            
+                            &:active,
+                            &:hover {
+                                background: rgba($accent, 0.1);
+                                color: $accent;
+                                padding-left: 2rem;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &.mobile {
+                display: none;
+            }
+        }
+        
+        .mobile-menu-actions {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-top: 1px solid rgba($accent, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            
+            a {
+                color: $white;
+                text-decoration: none;
+                padding: 0.75rem 1rem;
+                background: rgba($accent, 0.1);
+                border-radius: 4px;
+                transition: all 0.3s;
+                border-left: 3px solid transparent;
+                
+                &:hover {
+                    background: rgba($accent, 0.2);
+                    border-left-color: $accent;
+                    color: $accent;
+                }
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+    }
+}
+
+// Add top padding to main content to account for fixed header
+.main-content {
+    padding-top: 0; // Adjust based on header height
+}
+
+.admin-header-links {
+    display: none;
+}
+
+// Desktop styles (lg breakpoint: 1024px+)
+@media (min-width: 1024px) {
+    .header-wrapper {
+        padding: 1rem 2rem;
+        
+        .logo {
+            height: 120px;
+        }
+    }
+}
+
+// Mobile styles (below 1024px) - minimal header: only logo (left) and hamburger (right)
+@media (max-width: 1023px) {
+    // hide the utility bar on mobile
+    .header-utility-bar {
+        display: none !important;
+    }
+
+    // collapse the desktop nav and top-menu on mobile
+    .header-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .top-menu {
+            display: none !important;
+        }
+
+    }
+
+    // Ensure logo stays left and hamburger sits on the right
+    .header-wrapper {
+        padding: 0.75rem 1rem;
+        .logo {
+            height: 40px;
+            margin-right: auto;
+        }
+
+        .hamburger {
+            position: relative;
+            margin-left: auto;
+            z-index: 1003;
+        }
+    }
+
+    // Reduce main-content top padding to match compact header
+    .main-content {
+        padding-top: 0;
+
+
+    }
+}

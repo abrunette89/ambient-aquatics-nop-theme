@@ -1,0 +1,258 @@
+@use 'sass:color';
+@use '../abstracts/index' as *;
+
+// Modernized button system
+// Goals:
+//  - Distinguish primary vs secondary clearly (solid gradient vs outline)
+//  - Remove fixed width & huge font, allow responsive sizing
+//  - Add stronger :focus-visible accessibility ring
+//  - Subtle motion & elevated hover while respecting prefers-reduced-motion
+//  - Reusable size variants
+
+.button {
+    --btn-radius: 999px;
+    --btn-bg: transparent;
+    --btn-border: rgba($white, 0.25);
+    --btn-color: $white;
+    --btn-shadow: 0 2px 4px -2px rgba($black, .55), 0 6px 14px -4px rgba($black, .45);
+    --btn-shadow-hover: 0 4px 14px -2px rgba($black, .6), 0 10px 28px -6px rgba($black, .55);
+    --btn-glow: 0 0 0 0 rgba($ambient,0), 0 0 0 0 rgba($ambient,0); // dynamic glow layer appended
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    position: relative;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    text-decoration: none;
+    line-height: 1.1;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: .5px;
+    font-size: clamp(.9rem, .9rem + .2vw, 1.05rem);
+    padding: .85rem 1.55rem;
+    border-radius: var(--btn-radius);
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    box-shadow: var(--btn-shadow), var(--btn-glow);
+    transition: background .45s ease, color .35s ease, border-color .35s ease, box-shadow .45s ease, transform .45s ease;
+    overflow: hidden;
+    isolation: isolate; // ensure pseudo layering stays inside
+
+    // gradient sheen overlay (animated on hover)
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba($white,.18), rgba($white,0) 40%, rgba($white,.15) 70%, rgba($white,0));
+        opacity: .2;
+        mix-blend-mode: overlay;
+        transition: opacity .5s ease;
+        pointer-events: none;
+    }
+
+    &:hover::before { opacity: .35; }
+
+    &:hover {
+        box-shadow: var(--btn-shadow-hover), var(--btn-glow);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: var(--btn-shadow);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba($white,.35), 0 0 0 5px rgba($ambient,.75), var(--btn-shadow-hover), var(--btn-glow);
+    }
+
+    &[disabled], &.is-disabled {
+        opacity: .55;
+        cursor: not-allowed;
+        pointer-events: none;
+        box-shadow: none;
+    }
+
+    // Size variants
+    &--sm { padding: .55rem 1.05rem; font-size: .8rem; }
+    &--lg { padding: 1.05rem 1.95rem; font-size: clamp(1rem,1.1rem + .2vw,1.25rem); }
+
+    // Icon inside
+    .btn-icon { display: inline-flex; line-height: 0; font-size: 1.1em; }
+
+    // Primary (main) - solid gradient for strong CTA on dark backgrounds
+    &.main {
+        // Use CSS custom property brand scale with SCSS fallback
+        --btn-border: var(--brand-900, #{color.adjust($ambient, $lightness: -18%)});
+        --btn-bg: linear-gradient(135deg, var(--brand-400, #{color.adjust($ambient, $lightness: 8%)}) 0%, var(--brand-800, #{color.adjust($ambient, $lightness: -22%)}) 96%);
+        --btn-color: $white;
+        --btn-glow: 0 0 6px 2px rgba($ambient,.55), 0 0 26px 12px rgba($ambient,.35);
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-border);
+        &:hover {
+            filter: brightness(1.14) saturate(1.08);
+            --btn-glow: 0 0 10px 4px rgba($ambient,.65), 0 0 40px 18px rgba($ambient,.45);
+        }
+        &:active {
+            filter: brightness(.93);
+            --btn-glow: 0 0 5px 2px rgba($ambient,.45), 0 0 20px 10px rgba($ambient,.3);
+        }
+    }
+
+    // Secondary (now also solid) - cooler tonal contrast vs primary
+    &.secondary {
+        --btn-border: var(--brand-700, #{color.adjust($ambient, $lightness: -12%)});
+        --btn-bg: linear-gradient(140deg, var(--brand-300, #{color.adjust($ambient, $lightness: 14%)}) 0%, var(--brand-700, #{color.adjust($ambient, $lightness: -12%)}) 94%);
+        --btn-color: $white;
+        --btn-glow: 0 0 5px 2px rgba($ambient,.45), 0 0 24px 10px rgba($ambient,.3);
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-border);
+        &:hover {
+            filter: brightness(1.12) saturate(1.07);
+            --btn-glow: 0 0 9px 4px rgba($ambient,.55), 0 0 34px 16px rgba($ambient,.4);
+        }
+        &:active {
+            filter: brightness(.9);
+            --btn-glow: 0 0 4px 1px rgba($ambient,.4), 0 0 18px 8px rgba($ambient,.28);
+        }
+    }
+
+    // Danger / alt (optional future usage)
+    &.danger {
+        --btn-bg: linear-gradient(135deg, $flame, color.adjust($flame, $lightness: -8%));
+        --btn-border: color.adjust($flame, $lightness: -4%);
+        &:hover { filter: brightness(1.05); }
+    }
+
+    // Reduced motion users
+    @media (prefers-reduced-motion: reduce) {
+        transition: background .35s ease, color .35s ease, border-color .35s ease;
+        &:hover { transform: none; }
+    }
+}
+
+// Liquid button effect (reusable as .liquid-btn alongside .button or standalone)
+.liquid-btn {
+    --liquid-x: 50%;
+    --liquid-y: 50%;
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+
+    /* visual fill layer that will be masked/revealed by a radial gradient */
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at var(--liquid-x) var(--liquid-y), rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 12%, rgba(255,255,255,0) 40%);
+        mix-blend-mode: screen;
+        transform: translateZ(0);
+        transition: opacity .25s ease, transform .25s ease;
+    }
+
+    /* inner glow circle that follows pointer, subtle scale + blur animation */
+    &::after {
+        content: '';
+        position: absolute;
+        left: calc(var(--liquid-x));
+        top: calc(var(--liquid-y));
+        width: 220px;
+        height: 220px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(var(--brand-rgb, 64,156,255), 0.26) 0%, rgba(var(--brand-rgb,64,156,255),0.08) 25%, transparent 55%);
+        filter: blur(20px);
+        opacity: 0.9;
+        will-change: transform, opacity, left, top;
+        transition: left .06s linear, top .06s linear, opacity .12s linear;
+    }
+
+    /* ensure text and icons sit above the pseudo elements */
+    > * { position: relative; z-index: 2; }
+
+    /* when not hovered, reduce opacity of the liquid highlights */
+    &.is-idle::before,
+    &.is-idle::after { opacity: 0.0; }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before, &::after { animation: none !important; transition: none !important; opacity: .85; filter: blur(12px); }
+    }
+}
+
+// In hero context ensure buttons can wrap nicely & center
+.landing .button-wrapper .button {
+    margin: .4rem .6rem;
+    flex: 0 0 auto;
+}
+
+// Minimal contextual tweak for hero: slight text lift over video frames
+.s1 .button { text-shadow: 0 1px 2px rgba($black,.55); }
+
+// Pulse animation for high-priority CTA (apply class .button--pulse in markup)
+@keyframes buttonPulseGlow {
+    0%, 100% { filter: none; }
+    45% { filter: brightness(1.22) saturate(1.12); }
+}
+.button.button--pulse {
+    animation: buttonPulseGlow 4.5s ease-in-out infinite;
+    --btn-glow: 0 0 12px 5px rgba($ambient,.65), 0 0 44px 22px rgba($ambient,.45);
+}
+@media (prefers-reduced-motion: reduce) {
+    .button.button--pulse { animation: none; }
+}
+
+/* Exact CodePen-style liquid button (reusable) */
+.btn-liquid {
+    display: inline-block;
+    position: relative;
+    width: 240px;
+    height: 60px;
+
+    border-radius: 27px;
+
+    color: #fff;
+    font: 700 14px/60px "Droid Sans", sans-serif;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    .inner {
+        position: relative;
+        z-index: 2;
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        line-height: 60px;
+    }
+
+    canvas {
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        bottom: -50px;
+        left: -50px;
+
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* allow size overrides while preserving the effect */
+    &.btn--sm { width: 200px; height: 48px; border-radius: 22px; .inner { line-height: 48px; } }
+    &.btn--lg { width: 320px; height: 72px; border-radius: 36px; .inner { line-height: 72px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        canvas { display: none; }
+    }
+}

@@ -1,0 +1,24 @@
+// Abstracts Index - Design tokens and utilities  
+// Modern Sass syntax using @forward to re-export modules
+
+// Forward the variables module so other files can access them
+@forward '../variables';
+
+// Utility functions
+@use 'sass:map';
+
+@function get-font($font-map, $property) {
+  @return map.get($font-map, $property);
+}
+
+// Mixins and functions
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Size variables (non-conflicting)
+$container-max-width: 1200px !default;
+$border-radius: 0.375rem !default;
+$transition-base: 0.3s ease !default;

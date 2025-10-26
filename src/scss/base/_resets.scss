@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use '../abstracts/index' as *; // bring design tokens (colors, font maps, base sizes) into this module scope
+
+html,
+body {
+        background-color: $primary;
+
+    // Set the font for all elements and children in the body
+    & * {
+        font-family: map.get($font-brandon-regular, family);
+        font-weight: map.get($font-brandon-regular, weight);
+        font-style: map.get($font-brandon-regular, style);
+        font-size: $font-size;
+        color: $text-color;
+        line-height: 1.1;
+    }
+}
+
+//responsive images
+img {
+    max-width: 100%;
+    height: auto;
+}

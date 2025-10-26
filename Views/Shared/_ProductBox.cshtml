@@ -1,0 +1,23 @@
+@*
+    Custom Product Box View for Featured Products with Tailwind CSS styling.
+*@
+@model Nop.Web.Models.Catalog.ProductOverviewModel
+@{
+    var pic = Model.PictureModels?.FirstOrDefault();
+    var imgUrl = pic?.ImageUrl ?? Url.Content("~/Themes/BlankCustom/images/placeholder-product.jpg");
+    var altText = pic?.AlternateText ?? Model.Name;
+}
+
+<div class="product-box w-1/4 h-1/2 flex justify-center items-end">
+    <a href="@Url.RouteUrl("Product", new { SeName = Model.SeName })">
+        <div class="bg-image">
+            <img src="@imgUrl" alt="@altText" class="w-full h-auto" />
+        </div>
+        <div class="product-details text-left">
+            <h3>
+                <span>@Model.Name</span>
+                <span>@Html.Raw(Model.ProductPrice)</span>
+            </h3>
+        </div>
+    </a>
+</div>

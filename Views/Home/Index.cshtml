@@ -1,0 +1,160 @@
+@{
+    Layout = "_Root";
+    ViewBag.Title = "Ambient Aquatics - Premium Aquarium Supplies";
+}
+
+<div class="scroll-snap-container">
+    <div class="homepage-content">
+        <section class="section-1 hero-section snap-section">
+            <div class="container">
+                <div class="hero-video">
+                    <video autoplay muted loop playsinline id="heroVideo">
+                        <source src="~/Themes/AmbientAquatics/Content/images/ambient-aquatics-hero-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="hero-content flex flex-col items-center justify-center text-center py-8 lg:px-48 md:px-12">
+                    <h1>Welcome to</h1>
+                    <div class="hero-logo md:w-1/2 w-3/4">
+                        @await Component.InvokeAsync(typeof(LogoViewComponent))
+                    </div>
+                    <p class="tagline">Capture the Ambience of the Ocean in Your Home.</p>
+                    <P class="button-row flex justify-between w-full xl:px-24 lg:flex-row flex-col items-center">
+                        <a href="/collections" class="btn-liquid my-1"><span class="inner">Shop Now</span></a>
+                        <a href="/about-us" class="btn-liquid my-1"><span class="inner">Learn More</span></a>
+                    </p>
+                </div>
+            </div>
+
+                @* Header transparency handled in CSS (src/scss/layout/_header.scss) via :has(.homepage-content) selector. No inline JS needed. *@
+        </section>
+
+        <section class="section-2 featured-products-section snap-section">
+            <div class="featured-inner-wrapper h-full w-full flex flex-col">
+                <div class="featured-products-banner h-2/5">
+                    <h2>Featured Products</h2>
+                </div>
+                <div class="featured-products-grid h-3/5">
+                    @* Featured products grid conditional rendering for placeholder if no products are available *@
+                    @{
+                        var productsModel = await Component.InvokeAsync(typeof(HomepageProductsViewComponent));
+                        var products = productsModel as IList<ProductOverviewModel>;
+                    }
+                    @if (products == null || !products.Any())
+                    {
+                        <div class="product-box-wrapper flex flex-wrap justify-center h-full">
+                            @for (int i = 0; i < 8; i++)
+                            {
+                                <div class="product-box placeholder w-1/4 h-1/2 flex justify-center items-end">
+                                    <a href="@Url.RouteUrl("Homepage")">
+                                        <div class="bg-image">
+                                            <img src="~/Themes/BlankCustom/Content/images/corals.jpg" alt="Discover More" />
+                                        </div>
+                                        <div class="placeholder-details w-full">
+                                            <h3>
+                                                <span>Ugly Duckling</span>
+                                                <span>$79.99</span>
+                                            </h3>
+                                        </div>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="product-box-wrapper flex flex-wrap justify-center h-full">
+                            @foreach (var product in products)
+                            {
+                                @await Html.PartialAsync("_ProductBox", product)
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="section-3 category-grid-section snap-section">
+            <div class="category-grid flex flex-wrap justify-center h-full w-full">
+                <div class="category-item w-1/2 h-1/2 c1">
+                    <a href="/collections/corals">
+                        <h3>Corals</h3>
+                    </a>
+                </div>
+                <div class="category-item w-1/2 h-1/2 c2">
+                    <a href="/collections/fish">
+                        <h3>Fish</h3>
+                    </a>
+                </div>
+                <div class="category-item w-1/2 h-1/2 c3">
+                    <a href="/collections/inverts">
+                        <h3>Inverts</h3>
+                    </a>
+                </div>
+                <div class="category-item w-1/2 h-1/2 c4">
+                    <a href="/collections/dry-goods">
+                        <h3>Dry Goods</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-4 blog-section snap-section">
+            <div class="blog-inner-wrapper h-full w-full flex flex-col">
+                <div class="blog-banner h-2/5">
+                    <h2>From The Reef</h2>
+                    <p>Get the latest tips, trends, and insights on aquarium care and marine life.</p>
+                </div>
+                <div class="blog-posts-grid h-3/5 w-full flex flex-col">
+                    @* Blog posts grid conditional rendering for placeholder if no posts are available *@
+                    @{
+                        var newsModel = await Component.InvokeAsync(typeof(HomepageNewsViewComponent));
+                        var homepageNews = newsModel as Nop.Web.Models.News.HomepageNewsItemsModel;
+                    }
+                    @if (homepageNews == null || homepageNews.NewsItems == null || !homepageNews.NewsItems.Any())
+                    {
+                        <div class="blog-box-wrapper flex flex-wrap justify-center h-full">
+                            @for (int i = 0; i < 8; i++)
+                            {
+                                <div class="blog-box w-1/4 h-1/2 flex justify-center items-end">
+                                    <a href="@Url.RouteUrl("Homepage")">
+                                        <div class="bg-image">
+                                            <img src="~/Themes/BlankCustom/Content/images/corals.jpg" alt="Discover More" />
+                                        </div>
+                                        <div class="blog-details w-full">
+                                            <h3>
+                                                <span>Ugly Duckling</span>
+                                                <span>$79.99</span>
+                                            </h3>
+                                        </div>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="blog-box-wrapper flex flex-wrap justify-center h-full">
+                            @foreach (var news in homepageNews.NewsItems)
+                            {
+                                @await Html.PartialAsync("_BlogBox", news)
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="section-5 contact-section snap-section">
+            <div class="contact-banner">
+                <h2>Stay Connected</h2>
+                <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+            </div>
+            <div class="contact-form-wrapper">            
+                <div class="contact-link">
+                    <p>Have questions? <a href="@Url.RouteUrl("ContactUs")" class="btn btn-secondary">Contact Us</a></p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

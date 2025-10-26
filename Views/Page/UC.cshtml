@@ -1,0 +1,23 @@
+﻿@model TopicModel
+@{
+    Layout = "~/Themes/BlankCustom/Views/Shared/_RootUC.cshtml";
+    
+    //title
+    NopHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Title);
+    //meta
+    NopHtml.AddMetaDescriptionParts(Model.MetaDescription);
+    NopHtml.AddMetaKeywordParts(Model.MetaKeywords);
+}
+
+<div class="page page-uc">
+    <div class="page-body">
+        <div class="uc">
+            <div class="uc-content">
+                <h1>@Model.Title</h1>
+                <div class="uc-body">
+                    @Html.Raw(Model.Body)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

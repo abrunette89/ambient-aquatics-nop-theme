@@ -1,0 +1,168 @@
+// Modern Sass imports (must be first)
+@use 'sass:color';
+@use 'sass:map';
+
+// Font Face Declarations
+@font-face {
+    font-family: "Oxygen-Light";
+    src: url("../fonts/Oxygen/Oxygen-Light.WOFF") format("woff"),
+         url("../fonts/Oxygen/Oxygen-Light.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Oxygen";
+    src: url("../fonts/Oxygen/Oxygen-Regular.WOFF") format("woff"),
+         url("../fonts/Oxygen/Oxygen-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Oxygen-Bold";
+    src: url("../fonts/Oxygen/Oxygen-Bold.WOFF") format("woff"),
+         url("../fonts/Oxygen/Oxygen-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lobster-Regular";
+    src: url("../fonts/Lobster/Lobster-Regular.WOFF") format("woff"),
+         url("../fonts/Lobster/Lobster-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+//Colors
+
+$primary:       #252934;
+$black:         #000000;
+$white:         #FDFFFC;
+$secondary:     #FF0022;
+$accent:        #41EAD4;
+$alt:           #B91372;
+$snow:          #ffffff;
+$off-black:     #2E282A;
+$ambient:       #409cff; // legacy name (kept for backward compatibility)
+// Brand Core: treat as canonical brand hue (like Coke red for Coca-Cola)
+$brand:         $ambient; // primary brand alias
+// Brand semantic aliases (future-proofing if palette expands)
+$brand-primary: $brand;
+$brand-accent:  $accent;
+
+// Brand scale (tonal steps) for backgrounds, borders, hovers, focus rings
+// Uses color.adjust for forward-compatible Sass color modifications
+$brand-scale: (
+    50:  color.adjust($brand, $lightness: 38%),
+    100: color.adjust($brand, $lightness: 30%),
+    200: color.adjust($brand, $lightness: 22%),
+    300: color.adjust($brand, $lightness: 14%),
+    400: color.adjust($brand, $lightness: 7%),
+    500: $brand,
+    600: color.adjust($brand, $lightness: -6%),
+    700: color.adjust($brand, $lightness: -12%),
+    800: color.adjust($brand, $lightness: -18%),
+    900: color.adjust($brand, $lightness: -26%)
+);
+$green:         #76B041;
+$yellow:        #FFC914;
+$flame:         #E4572E;
+
+// Base Typography Defaults
+// (Used in base/_resets.scss; added to prevent undefined variable errors during build.)
+$font-size: 16px !default; // Root default font size
+$text-color: $white !default; // Global default text color (contrast on dark backgrounds)
+
+//Fonts
+
+$font: "Oxygen";
+$font-lt: "Oxygen-Light";
+$font-bd: "Oxygen-Bold";
+$font-lb: "Lobster";
+
+// Coming Soon Page Configuration
+$coming-soon-enabled: true !default;
+$coming-soon-title: "Ambient Aquatics" !default;
+$coming-soon-subtitle: "Something Amazing is Coming" !default;
+$coming-soon-description: "We're creating an extraordinary aquatic experience just for you." !default;
+$coming-soon-email: "sales@ambientaquatics.com" !default;
+
+// Brandon Grotesque Font Variants
+
+$font-brandon-thin: (
+    family: 'brandon-grotesque',
+    weight: 100,
+    style: normal
+);
+
+$font-brandon-thin-italic: (
+    family: 'brandon-grotesque',
+    weight: 100,
+    style: italic
+);
+
+$font-brandon-light: (
+    family: 'brandon-grotesque',
+    weight: 300,
+    style: normal
+);
+
+$font-brandon-light-italic: (
+    family: 'brandon-grotesque',
+    weight: 300,
+    style: italic
+);
+
+$font-brandon-regular: (
+    family: 'brandon-grotesque',
+    weight: 400,
+    style: normal
+);
+
+$font-brandon-regular-italic: (
+    family: 'brandon-grotesque',
+    weight: 400,
+    style: italic
+);
+
+$font-brandon-medium: (
+    family: 'brandon-grotesque',
+    weight: 500,
+    style: normal
+);
+
+$font-brandon-medium-italic: (
+    family: 'brandon-grotesque',
+    weight: 500,
+    style: italic
+);
+
+$font-brandon-bold: (
+    family: 'brandon-grotesque',
+    weight: 700,
+    style: normal
+);
+
+$font-brandon-bold-italic: (
+    family: 'brandon-grotesque',
+    weight: 700,
+    style: italic
+);
+
+$font-brandon-black: (
+    family: 'brandon-grotesque',
+    weight: 900,
+    style: normal
+);
+
+$font-brandon-black-italic: (
+    family: 'brandon-grotesque',
+    weight: 900,
+    style: italic
+);

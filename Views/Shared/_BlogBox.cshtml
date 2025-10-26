@@ -1,0 +1,26 @@
+@*
+    Custom Blog Box View with Tailwind CSS styling.
+*@
+@model Nop.Web.Models.News.NewsItemModel
+
+
+@{
+    // NewsItemModel does not have PictureModel by default, so use a placeholder
+    var imgUrl = Url.Content("~/Themes/BlankCustom/images/placeholder-blog.jpg");
+    var altText = Model.Title;
+}
+
+<div class="blog-box w-1/4 h-1/2 flex justify-center items-end">
+    <a href="@Url.RouteUrl("NewsItem", new { SeName = Model.SeName })">
+        <div class="bg-image">
+            <img src="@imgUrl" alt="@altText" class="w-full h-auto" />
+        </div>
+        <div class="blog-details text-left">
+            <h3>
+                <span>@Model.Title</span>
+                <span class="text-sm text-gray-600">@Model.CreatedOn.ToString("MMM dd, yyyy")</span>
+            </h3>
+            <div class="text-xs text-gray-500 mt-1">@Model.Short</div>
+        </div>
+    </a>
+</div>

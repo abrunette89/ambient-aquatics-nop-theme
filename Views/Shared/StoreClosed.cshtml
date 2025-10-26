@@ -1,0 +1,44 @@
+@using Nop.Core
+@using Nop.Services.Customers
+
+@inject IWorkContext workContext
+@inject ICustomerService customerService
+
+@{
+    Layout = "_RootUC";
+    
+    // Determine if this is an admin user
+    var currentCustomer = await workContext.GetCurrentCustomerAsync();
+    var isAdmin = await customerService.IsAdminAsync(currentCustomer);
+}
+
+<!-- Store Closed page with business card styling -->
+<div class="uc">
+    <div class="uc-content">
+        <!-- Logo using nopCommerce logo component -->
+        @await Component.InvokeAsync("Logo", new { })
+        
+        <h1 class="uc-title">Under Construction</h1>
+        
+        <div class="uc-description">
+            <p>Our store is temporarily closed for maintenance.</p>
+            <p>We'll be back online soon!</p>
+            <p>For urgent inquiries, please contact us at <a href="mailto:info@ambientaquatics.com" class="uc-email">info@ambientaquatics.com</a></p>
+        </div>
+        
+        @if (isAdmin)
+        {
+            <!-- Admin access link -->
+            <div style="margin-top: 2rem;">
+                <a href="@Url.RouteUrl("AdminArea")" class="button main" style="background: linear-gradient(135deg, #dc3545, #c82333); border-color: #dc3545;">
+                    Admin Panel Access
+                </a>
+            </div>
+            
+            <!-- Debug info for admin -->
+            <div style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+                <!-- Admin user detected - Store Closed page -->
+            </div>
+        }
+    </div>
+</div>

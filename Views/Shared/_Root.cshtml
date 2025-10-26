@@ -1,0 +1,89 @@
+﻿@using Nop.Web.Components
+
+@{
+    Layout = "_Root.Head";
+}
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyStartHtmlTagAfter })
+@{ await Html.RenderPartialAsync("_Notifications"); }
+@{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
+
+<div class="master-wrapper-page">
+    @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
+    
+    <!-- Header with auto-hide on scroll -->
+    <!-- Header with auto-hide on scroll -->
+    <header class="site-header" id="mainHeader">
+        <!-- Desktop: Top utility bar with user actions -->
+        <div class="header-utility-bar hidden lg:block">
+            <div class="header-utility-content">
+                @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </div>
+        </div>
+        
+        <!-- Main header bar -->
+        <div class="header-main">
+            <div class="header-wrapper">
+                <!-- Logo -->
+                <div class="logo">
+                    @await Component.InvokeAsync(typeof(LogoViewComponent))
+                </div>
+                
+                <!-- Desktop: Horizontal Navigation -->
+                <nav class="header-nav hidden lg:flex">
+                    @await Component.InvokeAsync("TopMenu")
+                </nav>
+                
+                <!-- Mobile: Hamburger Button -->
+                <button class="hamburger lg:hidden" onclick="window.openMobileMenu(); return false;" type="button" aria-label="Toggle menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile: Off-canvas menu -->
+    <div class="mobile-menu-overlay" onclick="window.closeMobileMenu(); return false;"></div>
+    <nav class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2 class="mobile-menu-title">Menu</h2>
+            <button class="mobile-menu-close" onclick="window.closeMobileMenu(); return false;" type="button" aria-label="Close menu">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            @await Component.InvokeAsync("TopMenu")
+            <div class="mobile-menu-actions">
+                @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </div>
+        </div>
+    </nav>
+    
+    <main class="main-content" id="main">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentBefore })
+
+        @if (IsSectionDefined("Breadcrumb"))
+        {
+            @RenderSection("Breadcrumb") 
+        }
+        
+        <div class="content-wrapper">
+            @RenderBody()
+        </div>
+        
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentAfter })
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        @await Component.InvokeAsync(typeof(FooterViewComponent))
+    </footer>
+</div>
+
+@await Component.InvokeAsync(typeof(EuCookieLawViewComponent))
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyEndHtmlTagBefore })

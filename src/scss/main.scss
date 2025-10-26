@@ -1,0 +1,33 @@
+﻿// Main SCSS file for BlankCustom theme
+// Modern Sass syntax using @use instead of deprecated @import
+
+// 0. Sass built-in modules
+@use 'sass:map';
+
+// 1. Variables first (needed by all other files)
+@use 'variables' as *;
+
+// 2. Base styles
+@use 'base/resets';
+@use 'base/typography';
+
+// 3. Layout components  
+@use 'layout/header';
+@use 'layout/nav';
+@use 'layout/footer';
+
+// 4. UI Components
+@use 'components/buttons';
+
+// 5. Page-specific styles
+@use 'page/home';
+@use 'page/about';
+@use 'page/contact';
+@use 'page/uc';
+
+// 6. Vendor/Third-party styles (including Tailwind)
+@use 'vendor/tailwind';
+@use 'vendor/scroll';
+
+// 7. Framework overrides (last to override everything)
+@use 'overrides/bootstrap-overrides';

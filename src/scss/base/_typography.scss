@@ -1,0 +1,17 @@
+@use '../abstracts/index' as *;
+
+body {
+    h1 {
+        color: $white;
+        
+        span {
+            color: $accent;
+        }
+    }
+
+    h2 {
+        color: $alt;
+    }
+
+}
+
